@@ -1,0 +1,67 @@
+SAMPLE NATIONAL CERT - SECURITY ADVISORY
+Advisory ID : SNC-ADV-2026-0112
+Date        : 29 November 2026
+Severity    : HIGH
+TLP         : CLEAR
+
+[SAMPLE DATA - fictional advisory and indicators for testing]
+
+Subject: Multi-stage phishing campaign delivering a remote access trojan
+
+1. Overview
+It has been observed that threat actors are sending finance-themed phishing
+emails to organisations in the banking and government sectors. The emails carry
+ISO or LNK attachments which install a loader that connects to command and
+control servers listed below.
+
+2. Indicators of Compromise
+Indicators are defanged. Replace [.] with a dot before use.
+
+2.1 Command and control IP addresses
+    77[.]82[.]128[.]244
+    162[.]166[.]220[.]244
+    62[.]227[.]57[.]230
+    185[.]160[.]142[.]108
+    141[.]94[.]118[.]109
+    196[.]126[.]173[.]81
+    89[.]102[.]64[.]90
+    188[.]105[.]119[.]216
+    155[.]11[.]242[.]71
+    217[.]227[.]210[.]75
+
+2.2 Malicious domains
+    updatestorage[.]cc
+    officebilling68[.]cc
+    trackaccess[.]click
+    officebilling[.]buzz
+    paystorage52[.]monster
+
+2.3 Payload URLs
+    hxxps://updatestorage[.]cc/api/v2/collect
+    hxxps://officebilling68[.]cc/files/Invoice_2291[.]zip
+    hxxp://trackaccess[.]click/gate[.]php
+    hxxp://api-center[.]pw/api/v2/collect
+
+2.4 File hashes (SHA-256 / MD5)
+    f11264122eb1d7d153c2d80192f986a4db54f9cbc0e6b8f3b6ea18d6fc4d372e
+    cd6e11328fada7b2fb2d69ef0af38ece
+    b5ed2c58c7367e8c6fe4544afbb1db8d08407af748dae718de9189a80a44a479
+    c24a7a8ff771d0cc3010c014ab60168c
+    e9a19e4550724e8a47dc33770b95d770b70b9aae86356a7aaa6868bdf2ece265
+    885770b28bfcac92d0e5cb4044200123
+
+2.5 Phishing sender addresses
+    billing[@]trackaccess[.]click
+    hr-notice[@]account-access[.]cc
+    payments[@]pay-connect[.]pw
+    noreply-support[@]mailonline2[.]icu
+    accounts[@]auth-center[.]xyz
+
+3. Recommendations
+  - Block the above indicators at the perimeter firewall, proxy and mail gateway
+  - Disable automatic mounting of ISO and IMG files on endpoints
+  - Report incidents to the national CERT along with relevant logs
+
+4. References
+  https://attack.mitre.org/techniques/T1566/001/
+  https://attack.mitre.org/techniques/T1204/002/

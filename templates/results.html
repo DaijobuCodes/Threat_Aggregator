@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="titlebar">
+  <div>
+    <h1>Results</h1>
+    <span class="muted">Generated {{ report.generated }}</span>
+  </div>
+  <a class="button secondary" href="{{ url_for('index') }}">← New run</a>
+</div>
+
+{% for e in errors %}<div class="alert">{{ e }}</div>{% endfor %}
+
+<div class="stats">
+  <div class="stat"><b>{{ report.feeds_processed }}</b><span>Feeds</span></div>
+  <div class="stat"><b>{{ report.total_unique }}</b><span>Unique indicators</span></div>
+  <div class="stat high"><b>{{ report.by_severity.High }}</b><span>High</span></div>
+  <div class="stat medium"><b>{{ report.by_severity.Medium }}</b><span>Medium</span></div>
+  <div class="stat low"><b>{{ report.by_severity.Low }}</b><span>Low</span></div>
+</div>
+
+<div class="tabs" role="tablist" id="result-tabs">
+  <button class="tab active" data-tab="overview">Overview</button>
+  <button class="tab" data-tab="repeated">Repeated <span class="badge">{{ report.repeated|length }}</span></button>
+  <button class="tab" data-tab="blocklists">Blocklists &amp; export</button>
+  <button class="tab" data-tab="all">All indicators <span class="badge">{{ iocs|length }}</span></button>
+</div>
+
+<!-- OVERVIEW -->
+<section class="panel active" id="panel-overview">
+  <div class="two-col">
+    <div>
+      <h2>Severity</h2>
+      {% set total = report.total_unique or 1 %}
+      <div class="bar">
+        <span class="seg high" style="width: {{ report.by_severity.High * 100 / total }}%" title="High"></span>
+        <span class="seg medium" style="width: {{ report.by_severity.Medium * 100 / total }}%" title="Medium"></span>
+        <span class="seg low" style="width: {{ report.by_severity.Low * 100 / total }}%" title="Low"></span>
+      </div>
+      <p class="muted small">High = seen in 3+ feeds · Medium = 2 feeds · Low = 1 feed</p>
+
+      <h2>By type</h2>
+      <div class="types">
+        {% for t, c in report.by_type|dictsort(false, 'value')|reverse %}
+        <div class="type-row"><span>{{ t }}</span>
+          <span class="type-bar"><i style="width: {{ c * 100 / total }}%"></i></span><b>{{ c }}</b></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <h2>Top high-risk indicators</h2>
+      {% if top %}
+      <table class="compact">
+        <tr><th>Indicator</th><th>Type</th><th>Feeds</th></tr>
+        {% for r in top %}
+        <tr><td class="mono trunc" title="{{ r.value }}">{{ r.value }}</td><td>{{ r.type }}</td><td><b>{{ r.feed_count }}</b></td></tr>
+        {% endfor %}
+      </table>
+      <p class="small"><a href="#" data-goto="repeated">See all repeated indicators →</a></p>
+      {% else %}<p class="muted">No indicator was reported by 3 or more feeds.</p>{% endif %}
+    </div>
+  </div>
+
+  <h2>Feeds processed</h2>
+  <table class="compact" data-pg="8">
+    <thead><tr><th>Source</th><th>Found</th><th>Invalid</th><th>Allowlisted</th><th>Duplicates</th><th>Unique</th></tr></thead>
+    <tbody>
+    {% for s in report.feed_stats %}
+    <tr><td>{{ s.source }}</td><td>{{ s.raw_found }}</td><td>{{ s.invalid }}</td><td>{{ s.allowlisted }}</td><td>{{ s.duplicates }}</td><td><b>{{ s.unique }}</b></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<!-- REPEATED -->
+<section class="panel" id="panel-repeated">
+  <p class="muted">Indicators reported by more than one feed, most widely reported first.</p>
+  {% if report.repeated %}
+  <table data-pg="12">
+    <thead><tr><th>Severity</th><th>Type</th><th>Indicator</th><th>Feeds</th><th>Sources</th></tr></thead>
+    <tbody>
+    {% for r in report.repeated %}
+    <tr><td><span class="sev {{ r.severity|lower }}">{{ r.severity }}</span></td><td>{{ r.type }}</td>
+        <td class="mono">{{ r.value }}</td><td><b>{{ r.feed_count }}</b></td>
+        <td class="muted small">{{ r.sources|join(', ') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No indicator appeared in more than one feed.</p>{% endif %}
+</section>
+
+<!-- BLOCKLISTS -->
+<section class="panel" id="panel-blocklists">
+  <div class="panel-head">
+    <h2>Blocklists</h2>
+    <div class="seg-ctl" id="min-sev" role="group" aria-label="Minimum severity">
+      <span class="muted small">Include:</span>
+      <button type="button" class="active" data-min="Low">All</button>
+      <button type="button" data-min="Medium">Medium+</button>
+      <button type="button" data-min="High">High only</button>
+    </div>
+  </div>
+  <div class="grid">
+    {% for name, info in blocklist_info.items() %}
+    <div class="card">
+      <strong>{{ info.title }}</strong>
+      <p class="count"
+         data-all="{{ blocklists[name]|length }}"
+         data-med="{{ blocklists[name]|selectattr('feed_count', 'ge', 2)|list|length }}"
+         data-high="{{ blocklist_high[name]|length }}">{{ blocklists[name]|length }} entries</p>
+      <div class="links">
+        {% for fmt in ['txt', 'csv', 'json'] %}
+        <a href="{{ url_for('export_blocklist', name=name, fmt=fmt) }}" data-dl>{{ fmt|upper }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2>Reports &amp; full database</h2>
+  <div class="grid">
+    <div class="card"><strong>Threat report</strong><p class="muted small">Summary, feeds and repeated IOCs</p>
+      <div class="links"><a href="{{ url_for('export_report', fmt='txt') }}">TXT</a><a href="{{ url_for('export_report', fmt='json') }}">JSON</a></div></div>
+    <div class="card"><strong>IOC database</strong><p class="muted small">All {{ iocs|length }} normalized indicators</p>
+      <div class="links"><a href="{{ url_for('export_iocs', fmt='csv') }}">CSV</a><a href="{{ url_for('export_iocs', fmt='json') }}">JSON</a></div></div>
+  </div>
+</section>
+
+<!-- ALL INDICATORS -->
+<section class="panel" id="panel-all">
+  <div class="filters" data-filter-for="all-table">
+    <input type="search" placeholder="Search indicator or source…" data-f="q">
+    <select data-f="type">
+      <option value="">All types</option>
+      {% for t in ['ip','domain','url','md5','sha1','sha256','email'] %}<option>{{ t }}</option>{% endfor %}
+    </select>
+    <select data-f="sev">
+      <option value="">All severities</option>
+      <option>High</option><option>Medium</option><option>Low</option>
+    </select>
+    <span class="muted small" data-f="count"></span>
+  </div>
+  <table id="all-table" data-pg="15">
+    <thead><tr><th>Severity</th><th>Type</th><th>Indicator</th><th>Feeds</th><th>First seen</th></tr></thead>
+    <tbody>
+    {% for r in iocs %}
+    <tr data-q="{{ (r.value ~ ' ' ~ r.sources|join(' '))|lower }}" data-type="{{ r.type }}" data-sev="{{ r.severity }}">
+      <td><span class="sev {{ r.severity|lower }}">{{ r.severity }}</span></td><td>{{ r.type }}</td>
+      <td class="mono">{{ r.value }}</td><td title="{{ r.sources|join(', ') }}">{{ r.feed_count }}</td>
+      <td class="muted small">{{ r.first_seen }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

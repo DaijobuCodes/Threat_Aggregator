@@ -1,0 +1,763 @@
+{
+  "type": "bundle",
+  "id": "bundle--387a0a05-2d01-e7e4-75c1-2c601447cce5",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:00:00.000Z",
+      "modified": "2026-11-29T04:00:00.000Z",
+      "name": "Sample National CERT",
+      "identity_class": "organization"
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279",
+      "created": "2026-11-29T04:00:00.000Z",
+      "modified": "2026-11-29T04:00:00.000Z",
+      "name": "Sample loader",
+      "is_family": true,
+      "malware_types": [
+        "remote-access-trojan"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2185c6ea-4c73-cb96-48b0-d65950f31102",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Botnet C2 server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '77.82.128.244']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e90cbd0b-b3ba-9cf3-f114-7f4ef8ad56b0",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2185c6ea-4c73-cb96-48b0-d65950f31102",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1164874f-ed0c-2230-0c1f-82a3d5482b59",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Botnet C2 server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '162.166.220.244']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--170f4449-6f5c-e069-c1a0-dbac4a84c014",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1164874f-ed0c-2230-0c1f-82a3d5482b59",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--33db935a-a777-5743-3394-2e53e049bccb",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Botnet C2 server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '62.227.57.230']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--07b17c4f-02e6-97a3-8a4c-27c1efe86a01",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--33db935a-a777-5743-3394-2e53e049bccb",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--07192c7d-33ba-490f-50ae-c3c2fc066986",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Botnet C2 server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '185.160.142.108']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1801f648-5182-4e0c-d73f-213da0482e8c",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--07192c7d-33ba-490f-50ae-c3c2fc066986",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8555bcda-fa8b-e65a-7fb8-bd2640c5f5d2",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Botnet C2 server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '178.141.215.188']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5597fea4-aed9-e0e7-6973-ce49d6986e60",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8555bcda-fa8b-e65a-7fb8-bd2640c5f5d2",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--380885b0-9d94-db69-bef3-68388a658a6e",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Botnet C2 server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '89.102.64.90']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ad153982-d78a-c022-5b9f-80bc0af0820f",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--380885b0-9d94-db69-bef3-68388a658a6e",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--efbdeea5-7e07-b307-b795-42a793682835",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Botnet C2 server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '103.7.217.182']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6dcfbed0-b0a1-48aa-7d14-9c1daf682c9b",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--efbdeea5-7e07-b307-b795-42a793682835",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--579dec85-a6b1-2df2-a017-56000ff25a1f",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Botnet C2 server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '162.164.19.186']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8aa84300-33ac-989b-5cf2-c083dfb239de",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--579dec85-a6b1-2df2-a017-56000ff25a1f",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a24cc76b-8e09-d843-4106-acfbf00c9c42",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious domain",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'updatestorage.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--670c3456-cc2f-f992-582a-d4248658a07d",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a24cc76b-8e09-d843-4106-acfbf00c9c42",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--14b56a0c-c35c-5193-dc2e-5a55898c7d3d",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious domain",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'officebilling68.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c209cd98-e30e-2b19-a5ce-0290a2efeff5",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--14b56a0c-c35c-5193-dc2e-5a55898c7d3d",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--77396758-6ef2-4fb4-0552-a7fbc985e170",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious domain",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'trackaccess.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a4965c27-0d64-3f23-aea3-ba35eeeffd00",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--77396758-6ef2-4fb4-0552-a7fbc985e170",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--254d4c2e-78f0-0042-0a1d-c81d9930a903",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious domain",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'account-access.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6747ab53-791b-d751-a8d6-33f3de1b7563",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--254d4c2e-78f0-0042-0a1d-c81d9930a903",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a53c20c4-ea56-9848-b6b9-52661ecb4476",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious domain",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'officebilling.buzz']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1f262a64-f51a-d83a-5b1e-6077dcb37082",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a53c20c4-ea56-9848-b6b9-52661ecb4476",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6c3451af-3e32-2160-1e2a-9ffe43a38f89",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious domain",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'service-node96.info']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--473c4470-3525-8928-a535-601639be2d16",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6c3451af-3e32-2160-1e2a-9ffe43a38f89",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f480a9a2-75cd-12d2-36a0-0e11fc78169e",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Payload URL",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://updatestorage.cc/api/v2/collect']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--09d471f0-1f0a-c651-024a-e9f7af5a1200",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f480a9a2-75cd-12d2-36a0-0e11fc78169e",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7980f7de-870b-a17f-f887-0e8ebd70fefc",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Payload URL",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'https://officebilling68.cc/files/Invoice_2291.zip']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e6f5e5a8-64cd-68d0-2c34-1d5859e2ec52",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7980f7de-870b-a17f-f887-0e8ebd70fefc",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--21dc40c1-a484-d2b3-f20b-aabccd772958",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Payload URL",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[url:value = 'http://trackaccess.click/gate.php']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9a2688c3-b380-0e45-32ec-90edd0859776",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--21dc40c1-a484-d2b3-f20b-aabccd772958",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c03d78ef-4ec8-b076-2dea-a92e4d32a879",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious file",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'f11264122eb1d7d153c2d80192f986a4db54f9cbc0e6b8f3b6ea18d6fc4d372e'] OR [file:hashes.MD5 = 'cd6e11328fada7b2fb2d69ef0af38ece']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d236e716-6c30-a621-4941-10056e48cbe3",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c03d78ef-4ec8-b076-2dea-a92e4d32a879",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--33702815-6eb9-9c19-8e63-0bba6fa525da",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious file",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'b5ed2c58c7367e8c6fe4544afbb1db8d08407af748dae718de9189a80a44a479'] OR [file:hashes.MD5 = 'c24a7a8ff771d0cc3010c014ab60168c']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d96e837e-603b-4d1f-6583-bfbb16e45ff8",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--33702815-6eb9-9c19-8e63-0bba6fa525da",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9ba14a3f-3712-f0b5-dfc8-1c695e3617eb",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Malicious file",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '70b2efaf1631dabd371fb3760644fd12c1a8bafb20390b8b644c49e0affaa51c'] OR [file:hashes.MD5 = 'aae73b11cd7e5a913119eaeb86b52002']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--92a67093-98c6-3eec-bd0b-6d4a8b29c433",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9ba14a3f-3712-f0b5-dfc8-1c695e3617eb",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7d5ca429-f522-c511-b469-dd35c48b0bf5",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Phishing sender",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[email-addr:value = 'billing@trackaccess.click']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fa7ab5e7-513c-6916-c5b2-e6c24304cdcf",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7d5ca429-f522-c511-b469-dd35c48b0bf5",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e321592e-bb46-4d24-3d20-7f68b6d53690",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Phishing sender",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[email-addr:value = 'hr-notice@account-access.cc']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c8dee985-da64-275d-bd88-d912ceabf65e",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e321592e-bb46-4d24-3d20-7f68b6d53690",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--db14f9e1-16c0-155a-8cc7-3ce654a856ca",
+      "created_by_ref": "identity--b6b5c2e5-f8c4-e658-f2e2-12caca3702b2",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "name": "Phishing sender",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[email-addr:value = 'payments@pay-connect.pw']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-29T04:10:00Z",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1566.001",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2fc6f25c-449a-c7e9-bd5b-f03331cd1f27",
+      "created": "2026-11-29T04:10:00.000Z",
+      "modified": "2026-11-29T04:10:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--db14f9e1-16c0-155a-8cc7-3ce654a856ca",
+      "target_ref": "malware--1fa0b5ae-4e93-2b83-3534-34bf1a753279"
+    }
+  ]
+}

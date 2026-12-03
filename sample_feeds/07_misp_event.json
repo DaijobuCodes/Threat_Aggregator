@@ -1,0 +1,289 @@
+{
+  "Event": {
+    "id": "4412",
+    "orgc_id": "2",
+    "date": "2026-11-28",
+    "threat_level_id": "1",
+    "analysis": "2",
+    "info": "SAMPLE - Phishing campaign targeting finance departments (Cobalt Strike C2)",
+    "published": true,
+    "uuid": "e3b0a1de-6481-5ea7-744b-e5da44abbde7",
+    "Orgc": {
+      "id": "2",
+      "name": "Sample-CSIRT"
+    },
+    "Tag": [
+      {
+        "name": "tlp:amber"
+      },
+      {
+        "name": "type:OSINT"
+      },
+      {
+        "name": "phishing"
+      }
+    ],
+    "Attribute": [
+      {
+        "id": "81200",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "d242a6c7-699f-48c0-92fa-863ff735a91f",
+        "timestamp": "1764300000",
+        "value": "178.141.215.188",
+        "comment": "C2 server"
+      },
+      {
+        "id": "81201",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "a2ce7540-a2b5-7738-70eb-55717a5d8682",
+        "timestamp": "1764300061",
+        "value": "185.160.142.108",
+        "comment": "C2 server"
+      },
+      {
+        "id": "81202",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "4994fc89-0036-d758-c8d0-0357259d2f86",
+        "timestamp": "1764300122",
+        "value": "77.82.128.244",
+        "comment": "C2 server"
+      },
+      {
+        "id": "81203",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "cbd79950-1832-fc16-c7ea-7a3ac73c8fc1",
+        "timestamp": "1764300183",
+        "value": "159.193.197.151",
+        "comment": "C2 server"
+      },
+      {
+        "id": "81204",
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "450da734-3112-cdd6-6e04-366720f7b88e",
+        "timestamp": "1764300244",
+        "value": "162.166.220.244",
+        "comment": "C2 server"
+      },
+      {
+        "id": "81205",
+        "type": "ip-dst|port",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "c351a260-28c3-33a9-5245-5f4e349f5a6c",
+        "timestamp": "1764300305",
+        "value": "141.94.118.109|443",
+        "comment": ""
+      },
+      {
+        "id": "81206",
+        "type": "ip-dst|port",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "07f2264c-4b8c-1753-b091-d372cd242df9",
+        "timestamp": "1764300366",
+        "value": "107.23.142.138|443",
+        "comment": ""
+      },
+      {
+        "id": "81207",
+        "type": "ip-dst|port",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "776045b4-317d-9a8c-1a61-e6b0e2f4c4c9",
+        "timestamp": "1764300427",
+        "value": "95.74.117.37|443",
+        "comment": ""
+      },
+      {
+        "id": "81208",
+        "type": "ip-dst|port",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "6412e585-5c02-4005-13ba-2c7f62d987bf",
+        "timestamp": "1764300488",
+        "value": "62.116.2.209|443",
+        "comment": ""
+      },
+      {
+        "id": "81209",
+        "type": "domain",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "57163595-31c5-c36d-3806-a8968d6df845",
+        "timestamp": "1764300549",
+        "value": "updatestorage.cc",
+        "comment": ""
+      },
+      {
+        "id": "81210",
+        "type": "domain",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "89ffc0ad-4dbb-0891-17c3-eb934191a453",
+        "timestamp": "1764300610",
+        "value": "pay-connect.pw",
+        "comment": ""
+      },
+      {
+        "id": "81211",
+        "type": "domain",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "8b23f006-d2fa-3fdc-1c79-0d258ff0624a",
+        "timestamp": "1764300671",
+        "value": "officebilling68.cc",
+        "comment": ""
+      },
+      {
+        "id": "81212",
+        "type": "domain",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "76c79a3b-39a3-fe7c-b090-385c12ba7845",
+        "timestamp": "1764300732",
+        "value": "update-panel.monster",
+        "comment": ""
+      },
+      {
+        "id": "81213",
+        "type": "domain",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "c8b28d57-c95a-93ae-5904-40798ee874c6",
+        "timestamp": "1764300793",
+        "value": "officebilling.buzz",
+        "comment": ""
+      },
+      {
+        "id": "81214",
+        "type": "domain",
+        "category": "Network activity",
+        "to_ids": true,
+        "uuid": "2650b3a1-2bb9-dbd8-233f-2d7fde9330e5",
+        "timestamp": "1764300854",
+        "value": "officehelpdesk.buzz",
+        "comment": ""
+      },
+      {
+        "id": "81215",
+        "type": "url",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "63edadaf-1ea3-fcfb-aee1-27e04085a320",
+        "timestamp": "1764300915",
+        "value": "https://updatestorage.cc/api/v2/collect",
+        "comment": ""
+      },
+      {
+        "id": "81216",
+        "type": "url",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "788ca38a-a58f-7fd5-9686-1512405a5332",
+        "timestamp": "1764300976",
+        "value": "https://webmail-hub.cc/wp-content/uploads/2026/11/inv.php",
+        "comment": ""
+      },
+      {
+        "id": "81217",
+        "type": "url",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "c2936ca1-300a-cd21-30e9-5ec95cf754a1",
+        "timestamp": "1764301037",
+        "value": "https://service-alert.site/owa/auth/logon.aspx",
+        "comment": ""
+      },
+      {
+        "id": "81218",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "79449514-5c10-bb61-f024-8f252d903bb6",
+        "timestamp": "1764301098",
+        "value": "f11264122eb1d7d153c2d80192f986a4db54f9cbc0e6b8f3b6ea18d6fc4d372e",
+        "comment": ""
+      },
+      {
+        "id": "81219",
+        "type": "md5",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "9861cfc2-a3c4-3d34-e8d2-c6091088a172",
+        "timestamp": "1764301159",
+        "value": "cd6e11328fada7b2fb2d69ef0af38ece",
+        "comment": ""
+      },
+      {
+        "id": "81220",
+        "type": "sha256",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "4977ed3e-fe22-4cfc-9f8a-bc7622a2ee31",
+        "timestamp": "1764301220",
+        "value": "b5ed2c58c7367e8c6fe4544afbb1db8d08407af748dae718de9189a80a44a479",
+        "comment": ""
+      },
+      {
+        "id": "81221",
+        "type": "md5",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "88caeba0-cc55-3dfa-fb3d-efcccc5e8817",
+        "timestamp": "1764301281",
+        "value": "c24a7a8ff771d0cc3010c014ab60168c",
+        "comment": ""
+      },
+      {
+        "id": "81222",
+        "type": "sha1",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "585ba7a4-8e2e-b551-fd33-ff5b0c996f04",
+        "timestamp": "1764301342",
+        "value": "bf7b49627c5a5c09ea96c0ba9f3c0e74478eab3e",
+        "comment": ""
+      },
+      {
+        "id": "81223",
+        "type": "email-src",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "b802e168-39f0-dffd-ef7d-9ea2d8f5f877",
+        "timestamp": "1764301403",
+        "value": "billing@trackaccess.click",
+        "comment": "Phishing sender"
+      },
+      {
+        "id": "81224",
+        "type": "email-src",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "ebfdadc5-a298-ab87-7947-6af846ab5ec5",
+        "timestamp": "1764301464",
+        "value": "hr-notice@account-access.cc",
+        "comment": "Phishing sender"
+      },
+      {
+        "id": "81225",
+        "type": "email-src",
+        "category": "Payload delivery",
+        "to_ids": true,
+        "uuid": "26df8bfd-4e2e-ccd4-eaca-913e08b6639f",
+        "timestamp": "1764301525",
+        "value": "invoice@portalonline38.shop",
+        "comment": "Phishing sender"
+      }
+    ]
+  }
+}

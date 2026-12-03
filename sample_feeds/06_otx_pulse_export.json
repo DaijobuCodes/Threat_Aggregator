@@ -1,0 +1,258 @@
+{
+  "count": 1,
+  "results": [
+    {
+      "id": "6745c1f0a3b2e4d1c8f90a12",
+      "name": "SAMPLE - Finance-themed phishing delivering Cobalt Strike",
+      "description": "Fictional sample pulse. Spear-phishing emails with ISO attachments drop a loader that beacons to Cobalt Strike team servers.",
+      "author_name": "sample_analyst",
+      "created": "2026-11-27T08:41:22.517000",
+      "modified": "2026-11-29T10:02:51.004000",
+      "tlp": "white",
+      "adversary": "",
+      "targeted_countries": [
+        "India"
+      ],
+      "industries": [
+        "Finance"
+      ],
+      "malware_families": [
+        "Cobalt Strike",
+        "AgentTesla"
+      ],
+      "attack_ids": [
+        "T1566.001",
+        "T1204.002",
+        "T1071.001"
+      ],
+      "tags": [
+        "phishing",
+        "cobaltstrike",
+        "iso",
+        "loader"
+      ],
+      "references": [
+        "https://attack.mitre.org/techniques/T1566/001/",
+        "https://attack.mitre.org/techniques/T1071/001/"
+      ],
+      "indicators": [
+        {
+          "id": 3900000000,
+          "indicator": "178.141.215.188",
+          "type": "IPv4",
+          "created": "2026-11-27T08:40:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000001,
+          "indicator": "77.82.128.244",
+          "type": "IPv4",
+          "created": "2026-11-27T08:41:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000002,
+          "indicator": "62.227.57.230",
+          "type": "IPv4",
+          "created": "2026-11-27T08:42:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000003,
+          "indicator": "162.166.220.244",
+          "type": "IPv4",
+          "created": "2026-11-27T08:43:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000004,
+          "indicator": "185.160.142.108",
+          "type": "IPv4",
+          "created": "2026-11-27T08:44:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000005,
+          "indicator": "95.74.117.37",
+          "type": "IPv4",
+          "created": "2026-11-27T08:45:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000006,
+          "indicator": "103.7.217.182",
+          "type": "IPv4",
+          "created": "2026-11-27T08:46:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000007,
+          "indicator": "107.23.142.138",
+          "type": "IPv4",
+          "created": "2026-11-27T08:47:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000008,
+          "indicator": "196.126.173.81",
+          "type": "IPv4",
+          "created": "2026-11-27T08:48:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000009,
+          "indicator": "updatestorage.cc",
+          "type": "domain",
+          "created": "2026-11-27T08:49:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000010,
+          "indicator": "account-access.cc",
+          "type": "domain",
+          "created": "2026-11-27T08:40:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000011,
+          "indicator": "officebilling68.cc",
+          "type": "domain",
+          "created": "2026-11-27T08:41:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000012,
+          "indicator": "pay-connect.pw",
+          "type": "domain",
+          "created": "2026-11-27T08:42:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000013,
+          "indicator": "officehelpdesk.buzz",
+          "type": "domain",
+          "created": "2026-11-27T08:43:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000014,
+          "indicator": "drive-online1.monster",
+          "type": "domain",
+          "created": "2026-11-27T08:44:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000015,
+          "indicator": "mail-center20.fun",
+          "type": "domain",
+          "created": "2026-11-27T08:45:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000016,
+          "indicator": "dl.updatestorage.cc",
+          "type": "hostname",
+          "created": "2026-11-27T08:46:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000017,
+          "indicator": "https://updatestorage.cc/api/v2/collect",
+          "type": "URL",
+          "created": "2026-11-27T08:47:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000018,
+          "indicator": "https://officebilling68.cc/files/Invoice_2291.zip",
+          "type": "URL",
+          "created": "2026-11-27T08:48:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000019,
+          "indicator": "f11264122eb1d7d153c2d80192f986a4db54f9cbc0e6b8f3b6ea18d6fc4d372e",
+          "type": "FileHash-SHA256",
+          "created": "2026-11-27T08:49:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000020,
+          "indicator": "b5ed2c58c7367e8c6fe4544afbb1db8d08407af748dae718de9189a80a44a479",
+          "type": "FileHash-SHA256",
+          "created": "2026-11-27T08:40:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000021,
+          "indicator": "70b2efaf1631dabd371fb3760644fd12c1a8bafb20390b8b644c49e0affaa51c",
+          "type": "FileHash-SHA256",
+          "created": "2026-11-27T08:41:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000022,
+          "indicator": "cf6cc1ebd338bcc341656bd04a17b5d2",
+          "type": "FileHash-MD5",
+          "created": "2026-11-27T08:42:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        },
+        {
+          "id": 3900000023,
+          "indicator": "billing@trackaccess.click",
+          "type": "email",
+          "created": "2026-11-27T08:43:00",
+          "title": "",
+          "description": "",
+          "is_active": 1
+        }
+      ]
+    }
+  ]
+}

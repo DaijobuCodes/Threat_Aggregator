@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Load threat feeds</h1>
+<p class="muted">Choose where your feeds come from. You can combine sources. Defanged indicators like <code>hxxp://evil[.]com</code> are handled automatically.</p>
+
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+
+<form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" id="load-form">
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="samples">Sample feeds <span class="badge" id="n-samples">0</span></button>
+    <button type="button" class="tab" data-tab="upload">Upload files <span class="badge" id="n-upload">0</span></button>
+    <button type="button" class="tab" data-tab="urls">URLs <span class="badge" id="n-urls">0</span></button>
+    <button type="button" class="tab" data-tab="paste">Paste <span class="badge" id="n-paste">0</span></button>
+  </div>
+
+  <!-- Sample feeds -->
+  <section class="panel active" id="panel-samples">
+    <div class="panel-head">
+      <span class="muted">{{ samples|length }} feeds found in <code>sample_feeds/</code>. Tick the ones to run, or click <b>Preview</b> to look inside.</span>
+      <span class="links">
+        <a href="#" id="sel-all">Select all</a>
+        <a href="#" id="sel-none">Clear</a>
+      </span>
+    </div>
+    {% if samples %}
+    <div class="sample-grid">
+      {% for s in samples %}
+      <label class="sample" for="s-{{ loop.index }}">
+        <input type="checkbox" name="samples" value="{{ s.name }}" id="s-{{ loop.index }}">
+        <span class="sample-body">
+          <span class="sample-title">{{ s.title }}</span>
+          <span class="muted small">{{ s.note }}</span>
+          <span class="meta"><span class="tag">{{ s.format }}</span> {{ s.count }} indicators · {{ s.size_kb }} KB</span>
+          <button type="button" class="link-btn" data-preview="{{ s.name }}">Preview</button>
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No files found in the <code>sample_feeds/</code> folder.</p>
+    {% endif %}
+  </section>
+
+  <!-- Upload -->
+  <section class="panel" id="panel-upload">
+    <label class="drop" for="file-input">
+      <b>Choose feed files</b> or drop them here
+      <span class="muted small">TXT, CSV, JSON, STIX. Select several at once.</span>
+    </label>
+    <input type="file" name="files" id="file-input" multiple accept=".txt,.csv,.json,.stix">
+    <ul id="file-list" class="muted"></ul>
+  </section>
+
+  <!-- URLs -->
+  <section class="panel" id="panel-urls">
+    <label for="urls-box">Feed URLs, one per line</label>
+    <textarea name="urls" id="urls-box" rows="5" placeholder="https://example.org/feeds/malicious-ips.txt"></textarea>
+  </section>
+
+  <!-- Paste -->
+  <section class="panel" id="panel-paste">
+    <label for="paste-box">Paste indicators or a report</label>
+    <textarea name="pasted" id="paste-box" rows="8" placeholder="185.220.101.4&#10;hxxp://bad-domain[.]xyz/payload.exe&#10;44d88612fea8a8f36de82e1278abb02f"></textarea>
+  </section>
+
+  <div class="actionbar">
+    <span id="summary" class="muted">No feeds selected</span>
+    <button type="submit" id="run-btn" disabled>Run aggregation →</button>
+  </div>
+</form>
+
+<div class="flow">
+  <span>Load feeds</span>→<span>Parse</span>→<span>Normalize &amp; validate</span>→<span>Correlate</span>→<span>Blocklists</span>→<span>Report</span>
+</div>
+
+<!-- Preview dialog -->
+<dialog id="preview">
+  <div class="dlg-head"><b id="preview-title"></b><button type="button" class="link-btn" id="preview-close">Close ✕</button></div>
+  <pre id="preview-body">Loading…</pre>
+  <div class="muted small" id="preview-note"></div>
+</dialog>
+{% endblock %}
