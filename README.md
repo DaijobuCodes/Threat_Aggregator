@@ -13,6 +13,16 @@ python app.py
 
 Open http://127.0.0.1:5000. Then either upload feeds or click **Run with sample feeds**.
 
+## Deploy on Render (free web service)
+
+| Setting | Value |
+|---|---|
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `gunicorn app:app --workers 1 --bind 0.0.0.0:$PORT` |
+
+Use a single worker: results are kept in memory, so more workers would not share them.
+Results are shared by all visitors, so keep a public copy for demo data only.
+
 ## Using the web UI
 
 - **Load feeds page:** the Sample feeds tab lists every file in `sample_feeds/`. Tick the feeds you want

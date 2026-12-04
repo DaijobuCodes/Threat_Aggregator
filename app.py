@@ -206,4 +206,11 @@ def _download(body, filename, fmt):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Local use: debug on, localhost only.
+    # On a host like Render, PORT is set, so listen on all interfaces with debug off.
+    # (Better still: start with gunicorn, see README.)
+    port = os.environ.get("PORT")
+    if port:
+        app.run(host="0.0.0.0", port=int(port), debug=False)
+    else:
+        app.run(debug=True)
